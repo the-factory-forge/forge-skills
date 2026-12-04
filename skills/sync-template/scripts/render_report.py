@@ -171,7 +171,7 @@ def group_folder_paths(values, folders):
 def items(values, obvious_paths=None):
     check_list(values)
     if not values:
-        return "<p>None recorded.</p>"
+        return ""
     rows = []
     for value in values:
         marker = ""
@@ -213,7 +213,7 @@ def inspection_metadata(report):
         raise ValueError("A clean inspection cannot list dirty paths")
     return (f'<dt>Inspection snapshot</dt><dd>{esc(inspection["date"])} · '
             f'{esc(commit or "Destination commit unverified")} · {esc(inspection["workingTree"])}</dd>'
-            f'<dt>Local work at inspection</dt><dd>{items(inspection["dirtyPaths"])}</dd>')
+            f'<dt>Local work at inspection</dt><dd>{items(inspection["dirtyPaths"]) or "None recorded."}</dd>')
 
 
 def concern_classification(concern):
@@ -240,7 +240,13 @@ def pending_work(report):
         if concerns:
             title = CLASSIFICATIONS.get(classification, "Unclassified follow-up — verify before acting")
             groups.append(f'<h3>{title}</h3>{items(concerns)}')
-    return "".join(groups) or "<p>No actionable updates or unresolved concerns recorded.</p>"
+    return "".join(groups)
+
+
+def disclosure(heading, content):
+    if content:
+        return f'<details><summary>{heading}</summary>{content}</details>'
+    return f'<div class="empty">{heading}<span class="sr-only">None recorded.</span></div>'
 
 
 def render(root, report, history_paths=()):
@@ -275,18 +281,36 @@ def render(root, report, history_paths=()):
     for concern in report["differences"]:
         label, evidence = concern_classification(concern)
         files = concern["files"]
+        affected_files = disclosure(f'Affected files ({len(files)})', items(files, obvious_paths))
         sections.append(f'<details><summary><h3>{esc(concern["area"])} <span class="status">{esc(label)}</span></h3></summary>'
                         f'<p><strong>{esc(concern["decision"])}</strong></p><p>{esc(concern["detail"])}</p>{evidence}'
-                        f'<details><summary>Affected files ({len(files)})</summary>'
-                        f'{items(files, obvious_paths)}</details></details>')
+                        f'{affected_files}</details>')
     deviations = "".join(f'<tr><th scope="row">{esc(d["area"])}</th><td>{esc(d["decision"])}<p>{esc(d["reason"])}</p></td>'
-                         f'<td>{items(group_folder_paths(d["paths"], folders))}</td><td>{esc(d["evidence"])}</td></tr>' for d in config["deviations"])
+                         f'<td>{items(group_folder_paths(d["paths"], folders)) or "None recorded."}</td><td>{esc(d["evidence"])}</td></tr>' for d in config["deviations"])
     history_html = "".join(f'<details><summary>{esc(name)}</summary><p>Original text · SHA-256 {esc(entry["sha256"])}</p>'
                            f'<pre>{esc(entry["text"])}</pre></details>' for name, entry in history.items())
-    result_sections = "".join(f'<section id="{key}"><details><summary><h2>{title}</h2></summary>'
-                              f'{pending_work(report) if key == "pending" else items(report.get(key, []))}</details></section>' for key, title in (
-        ("applied", "Changes in this run"), ("pending", "Pending decisions and work"),
-        ("checks", "Validation"), ("deployment", "Deployment follow-up"), ("limitations", "Comparison limits")))
+    differences = ("<p>Check marks indicate expected differences. Warning icons flag other files for review.</p>"
+                   + "".join(sections)) if sections else ""
+    if deviations:
+        deviations = ('<div class="scroll"><table><caption>Project decisions carried into the next sync</caption>'
+                      '<thead><tr><th scope="col">Concern</th><th scope="col">Decision and reason</th>'
+                      '<th scope="col">Paths</th><th scope="col">Evidence</th></tr></thead>'
+                      f'<tbody>{deviations}</tbody></table></div>')
+    if history_html:
+        history_html = ("<p>Preserved original notes describe their own date and repository. "
+                        "Their old commands and validation results are historical evidence.</p>" + history_html)
+    result_sections = []
+    for key, title, content in (
+        ("differences", "Current differences", differences),
+        ("decisions", "Intentional departures", deviations),
+        ("applied", "Changes in this run", items(report.get("applied", []))),
+        ("pending", "Pending decisions and work", pending_work(report)),
+        ("checks", "Validation", items(report.get("checks", []))),
+        ("deployment", "Deployment follow-up", items(report.get("deployment", []))),
+        ("limitations", "Comparison limits", items(report.get("limitations", []))),
+        ("history", "Historical records", history_html),
+    ):
+        result_sections.append(f'<section id="{key}">{disclosure(f"<h2>{title}</h2>", content)}</section>')
     data = json.dumps({"report": report, "history": history}, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     compared = config["lastCompared"]
     verified = "Remote verified" if compared and compared["remoteVerified"] else "Remote not verified; latest status unknown"
@@ -300,7 +324,8 @@ def render(root, report, history_paths=()):
 main{{max-width:1120px;margin:auto;padding:48px 24px}}h1{{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:12px 0}}
 h2{{font-size:1.45rem}}h3{{margin:0;font-size:1.1rem}}summary h2,summary h3{{display:inline;margin:0}}p{{margin:8px 0 16px}}
 a{{color:var(--accent)}}nav{{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;border-block:1px solid var(--line)}}
-details{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:12px 0}}
+details,.empty{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:12px 0}}
+.empty{{opacity:.65;font-weight:600}}.empty h2{{margin:0}}.sr-only{{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 details[open]>summary{{margin-bottom:12px}}summary{{cursor:pointer;font-weight:600}}summary:focus-visible,a:focus-visible{{outline:3px solid var(--accent);outline-offset:4px}}
 dl{{margin:0;display:grid;grid-template-columns:170px 1fr;gap:8px 20px}}dt{{font-weight:650}}dd{{margin:0;overflow-wrap:anywhere}}
 table{{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem}}th,td{{text-align:left;vertical-align:top;padding:14px;border:1px solid var(--line)}}
@@ -318,9 +343,7 @@ th{{font-weight:650}}td p{{margin-bottom:0}}ul{{padding-left:22px;margin:8px 0}}
 <dt>Compared revision</dt><dd>{esc(revision_label(compared))}</dd>
 <dt>Last reconciliation</dt><dd>{esc(revision_label(config["lastReconciled"]))}</dd>{inspection}</dl></details></header>
 <nav aria-label="Report sections"><a href="#differences">Differences</a><a href="#decisions">Intentional departures</a><a href="#pending">Pending work</a><a href="#checks">Validation</a><a href="#history">History</a></nav>
-<section id="differences"><details><summary><h2>Current differences</h2></summary><p>Check marks indicate expected differences. Warning icons flag other files for review.</p>{''.join(sections) or '<p>No differences recorded.</p>'}</details></section>
-<section id="decisions"><details><summary><h2>Intentional departures</h2></summary><div class="scroll"><table><caption>Project decisions carried into the next sync</caption><thead><tr><th scope="col">Concern</th><th scope="col">Decision and reason</th><th scope="col">Paths</th><th scope="col">Evidence</th></tr></thead><tbody>{deviations}</tbody></table></div></details></section>
-{result_sections}<section id="history"><details><summary><h2>Historical records</h2></summary><p>Preserved original notes describe their own date and repository. Their old commands and validation results are historical evidence.</p>{history_html or '<p>No legacy records imported.</p>'}</details></section>
+{''.join(result_sections)}
 <script type="application/json" id="sync-template-data">{data}</script></main></body></html>
 '''
     temporary = None

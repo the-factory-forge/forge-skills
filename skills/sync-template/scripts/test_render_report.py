@@ -46,6 +46,26 @@ class ReportTests(unittest.TestCase):
     def write_config(self):
         (self.root / ".sync-template/config.json").write_text(json.dumps(self.config), encoding="utf-8")
 
+    def test_empty_sections_are_static_and_populated_sections_expand(self):
+        self.config["deviations"] = []
+        self.write_config()
+        self.report["pending"] = []
+        document = render(self.root, self.report).read_text()
+        for key in ("differences", "decisions", "applied", "pending", "deployment", "limitations", "history"):
+            section = document.split(f'<section id="{key}">', 1)[1].split("</section>", 1)[0]
+            self.assertIn('<div class="empty"><h2>', section)
+            self.assertNotIn("<details>", section)
+        self.assertIn('<section id="checks"><details><summary><h2>Validation</h2></summary>', document)
+        self.assertNotIn("No actionable updates", document)
+
+        self.report["inspection"] = {"date": "2026-11-01", "commit": None, "workingTree": "clean", "dirtyPaths": []}
+        self.report["differences"] = [{"area": "Auth", "classification": "intentional-departure", "decision": "Keep",
+                                       "detail": "Public site", "evidence": "Owner decision", "files": []}]
+        document = render(self.root, self.report).read_text()
+        self.assertIn('<section id="differences"><details>', document)
+        self.assertIn('<div class="empty">Affected files (0)', document)
+        self.assertIn('<section id="pending"><div class="empty">', document)
+
     def test_missing_tracking_and_subdirectory_discovery(self):
         nested = self.root / "src/deep"
         nested.mkdir(parents=True)
