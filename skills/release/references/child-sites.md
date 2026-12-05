@@ -1,6 +1,8 @@
 # Forge child releases
 
-Use the child's own changelog for release notes. Apply this version policy to a
+Use the child's own changelog for release notes and its repository for adoption
+evidence. A provider release describes available changes. Include customer outcomes
+only when this child's source, checks and sync records establish them. Apply this version policy to a
 verified Forge Template child only when this guide is selected in the
 child's release `guides`, or its own instructions explicitly adopt this policy.
 Sync records alone do not opt an existing site into different versioning.

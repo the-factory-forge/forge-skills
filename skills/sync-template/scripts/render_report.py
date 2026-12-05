@@ -48,10 +48,16 @@ class ReportData(HTMLParser):
 
 def read_report(path):
     parser = ReportData()
-    parser.feed(path.read_text(encoding="utf-8"))
+    document = path.read_text(encoding="utf-8")
+    parser.feed(document)
     if parser.count != 1:
         raise ValueError("Existing report has missing or ambiguous preserved data; repair it before writing")
     data = json.loads("".join(parser.parts))
+    if "projectRepository" not in data:
+        # Older reports put the repository only in the visible metadata.
+        project = re.search(r"<dt>Project</dt><dd>([^<]*)</dd>", document)
+        if project and project[1] != "Origin not configured":
+            data["projectRepository"] = html.unescape(project[1])
     for name, entry in data["history"].items():
         if hashlib.sha256(entry["text"].encode()).hexdigest() != entry["sha256"]:
             raise ValueError("History checksum mismatch: " + name)
@@ -73,6 +79,11 @@ def repository_identity(value):
         if parsed.port and parsed.port != {"https": 443, "http": 80, "ssh": 22}[parsed.scheme]:
             host += ":" + str(parsed.port)
     return host.lower() + "/" + path.strip("/").removesuffix(".git")
+
+
+def verify_history_owner(owner, current):
+    if owner and (not current or repository_identity(owner) != repository_identity(current)):
+        raise ValueError("History belongs to a different repository; separate site-owned records before rendering")
 
 
 def project_root(start):
@@ -264,7 +275,11 @@ def render(root, report, history_paths=()):
         report["inspection"] = dict(snapshot, dirtyPaths=group_folder_paths(snapshot["dirtyPaths"], folders))
     inspection = inspection_metadata(report)
     output = root / TRACKING_DIR / "report.html"
-    history = read_report(output)["history"] if output.exists() else {}
+    previous = read_report(output) if output.exists() else {}
+    owner = previous.get("projectRepository")
+    current = config["projectRepository"]
+    verify_history_owner(owner, current)
+    history = previous.get("history", {})
     for relative in history_paths:
         source = (root / relative).resolve()
         source.relative_to(root)
@@ -272,6 +287,13 @@ def render(root, report, history_paths=()):
             raise ValueError("History imports must be reviewed Markdown, JSON or JSONC records")
         with source.open(encoding="utf-8", newline="") as stream:
             entry = {"text": stream.read()}
+        if source.suffix == ".json":
+            try:
+                record = json.loads(entry["text"])
+            except json.JSONDecodeError:
+                record = None  # Reviewed legacy text can be preserved verbatim.
+            owner = record.get("projectRepository") if isinstance(record, dict) else None
+            verify_history_owner(owner, current)
         entry["sha256"] = hashlib.sha256(entry["text"].encode()).hexdigest()
         if relative in history and history[relative] != entry:
             raise ValueError("History already exists with different contents: " + relative)
@@ -311,7 +333,7 @@ def render(root, report, history_paths=()):
         ("history", "Historical records", history_html),
     ):
         result_sections.append(f'<section id="{key}">{disclosure(f"<h2>{title}</h2>", content)}</section>')
-    data = json.dumps({"report": report, "history": history}, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    data = json.dumps({"projectRepository": current, "report": report, "history": history}, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     compared = config["lastCompared"]
     verified = "Remote verified" if compared and compared["remoteVerified"] else "Remote not verified; latest status unknown"
     document = f'''<!doctype html>

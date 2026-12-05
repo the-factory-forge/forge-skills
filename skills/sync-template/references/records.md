@@ -14,8 +14,8 @@ legacy `.agents/configs/.sync-template/` directory.
   `.agents/configs/`, the tracking directory and its files are not symlinks.
   Validate its config and repository identity and check the report's preserved
   history, then move the whole directory to `.sync-template/` at the project root.
-  Preserve file bytes, additional records, revision markers and decisions. A copied parent record retains its inherited provenance;
-  after relocation, follow the copied-identity procedure below before replacing it.
+  Preserve site-owned bytes, revision markers and decisions. For a copied parent record,
+  follow the identity procedure below.
 - If both locations exist, compare their provenance, decisions and report history.
   Reconcile them before writing; keep both intact while conflicts remain unresolved.
   Never select one silently or overwrite a report to make the move succeed.
@@ -59,11 +59,14 @@ exist. Describe the behavior to retain and its integration boundaries. Existing
 documents or explicit user decisions can confirm intent; unexplained differences
 remain unverified concerns in the report until resolved.
 
-When config identity mismatches the destination, copy its exact bytes to a temporary
-project-relative record such as `.sync-template/inherited-config.json`. After
-confirming the mapping, establish the destination config, import that snapshot
-with `--history .sync-template/inherited-config.json`, verify preservation, and
-remove the temporary snapshot. Only config and report remain maintained files.
+When the config identity mismatches, compare its contents and report with the
+verified parent revision. Keep customer-authored decisions, checks and unresolved
+items in the destination. Omit unchanged provider records from the child's new
+config and report. After verifying provenance, set the copied report aside outside
+the destination before rendering the fresh report; import only site-owned records.
+If provenance is unclear, preserve the original until resolved.
+Store each durable decision once in `deviations`; the report can point to its
+evidence in the site's registry notes. A later sync updates the existing decision.
 Unknown schema versions or malformed records require investigation before writing.
 
 ## HTML input and generation
@@ -195,7 +198,8 @@ For the one-time legacy import, add repeated `--history` arguments with explicit
 project-relative Markdown/JSON/JSONC paths, for example `--history docs/template-sync.md`.
 The renderer stores original text and SHA-256 checksums inside the HTML and
 preserves them on refresh. Reimporting identical text is a no-op; changed text
-under an existing history name is rejected. Review imports for secrets first.
+under an existing history name is rejected. Review imports for ownership and secrets.
+The renderer rejects reports and JSON tracking imports that identify a different repository.
 Verify history before deleting originals. Rewrite active links to the report's
 `#history` section; immutable historical commit links remain valid as written.
 

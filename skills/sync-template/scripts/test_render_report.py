@@ -375,18 +375,31 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(repository_identity("ssh://git@example.com:22/team/app.git"),
                          repository_identity("git@example.com:team/app.git"))
 
-    def test_history_retains_original_line_endings_and_copied_config(self):
+    def test_history_preserves_line_endings_and_rejects_copied_provider_config(self):
         original = b'# Earlier sync\r\n\r\nKeep these decisions.\r\n'
         (self.root / "old.md").write_bytes(original)
-        copied = self.root / ".sync-template/inherited-config.json"
-        copied.write_bytes(b'{"projectRepository":"https://github.com/example/parent"}\r\n')
-        output = render(self.root, self.report, ["old.md", ".sync-template/inherited-config.json"])
-        data = read_report(output)
-        self.assertEqual(data["history"]["old.md"]["text"].encode(), original)
-        self.assertEqual(data["history"][".sync-template/inherited-config.json"]["text"].encode(), copied.read_bytes())
-        copied.unlink()
-        render(self.root, self.report)
-        self.assertEqual(data["history"], read_report(output)["history"])
+        output = render(self.root, self.report, ["old.md"])
+        before = output.read_bytes()
+        self.assertEqual(read_report(output)["history"]["old.md"]["text"].encode(), original)
+        copied = self.root / "provider-tracking.json"
+        copied.write_text('{"projectRepository":"https://github.com/example/parent"}')
+        with self.assertRaisesRegex(ValueError, "different repository"):
+            render(self.root, self.report, ["provider-tracking.json"])
+        self.assertEqual(output.read_bytes(), before)
+
+    def test_copied_report_cannot_seed_customer_history(self):
+        self.config["projectRepository"] = "https://github.com/example/parent"
+        self.write_config()
+        output = render(self.root, self.report)
+        new_report = output.read_text()
+        self.config["projectRepository"] = "https://github.com/example/customer"
+        self.write_config()
+        for report in (new_report, new_report.replace(
+                '"projectRepository": "https://github.com/example/parent", ', '', 1)):
+            output.write_text(report)
+            with self.assertRaisesRegex(ValueError, "different repository"):
+                render(self.root, self.report)
+            self.assertEqual(output.read_text(), report)
 
     def test_symlinked_output_is_rejected(self):
         other = self.root / "other.html"

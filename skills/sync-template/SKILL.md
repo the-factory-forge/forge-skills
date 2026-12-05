@@ -34,7 +34,7 @@ installation location. Editing this skill does not itself request an app update.
    `projectRepository` against the destination origin.
    A record copied from a parent template belongs to that parent. Treat a mismatch
    as uninitialized and confirm the destination/source relationship before replacing
-   it; retain inherited history with its original provenance. With no Git origin,
+   it. Preserve destination decisions and evidence. The parent retains its own history. With no Git origin,
    use a null identity and bind it when the actual origin becomes known.
 4. If the folder or config is missing, warn that tracking is absent and ask for the
    template repository URL. Reuse an explicit URL or mapping already confirmed in
@@ -74,13 +74,13 @@ scaffolding. Copy the pinned source's tracked tree, excluding its `.git`, both
 tracking locations, secret-bearing files, generated/runtime artifacts and retired sync skills.
 Preserve destination scaffolding. Compare collisions and ask only where intended
 ownership is unclear. Check symlinks/submodules before copying; do not follow paths
-outside the source snapshot. For Forge Template sources, follow the
-[template spec ownership contract](https://github.com/the-factory-forge/forge-specs/blob/main/openspec/specs/the-forge/spec.md#scenario-creating-or-synchronizing-a-child-site):
-exclude provider specs, active changes and archives even when an older source
-revision contains them; adapt the inherited OpenSpec config for customer-specific
-work and references to the central Forge specs.
-Initialize a fresh destination record, never inherit
-the template's own parent or reconciliation marker. Run the new app's relevant
+outside the source snapshot. For Forge Template, use the [foundation exporter](scripts/export-forge-foundation.sh)
+to create the initial tree in an empty destination. It accepts the provider checkout
+and verified revision and writes a tar archive to stdout. List its members before extracting.
+Keep the site's OpenSpec config and initialize its own tracking and registry records.
+For an already generated tree, compare overlapping records with the exact provider
+revision. Remove only verified inherited content after retaining any site-owned additions.
+Run the new app's relevant
 checks; failed or blocked validation leaves it partial.
 
 For a new Forge child, initialize its own release setup using the
@@ -98,10 +98,10 @@ customer choices from outdated template implementation. Ask focused questions
 about uncertain ownership; keep unanswered concerns pending. Record confirmed
 departures and generate the report without applying application updates.
 
-For migrations, import previous template/upstream notes into the HTML history
-before removing them and updating active links. Preserve exact text and its
-original source path; label notes inherited from another repository accordingly.
-Retain registry-installation records in their existing separate workflow.
+When migrating earlier records, retain the destination's own checks, decisions and
+comparison inputs. For a mixed document, keep its site-specific portions and link
+to the provider revision for inherited history. Follow [project records](references/records.md)
+when ownership is uncertain. Keep registry installation evidence in the site.
 
 ## Reconcile subsequent updates
 
@@ -109,7 +109,7 @@ Compare the verified baseline, current app and pinned target, including renames,
 deletions and omissions carried from earlier partial runs. Without a reliable
 baseline, reconcile manually by concern and keep the uncertainty explicit.
 Use reviewed deltas or manual adaptation. A shared history also permits
-`git merge --no-ff --no-commit` when there are no accepted folders to exclude.
+`git merge --no-ff --no-commit` only when there are no accepted folders or provider-owned records to exclude.
 Never create synthetic ancestry, reset
 to the template, copy whole trees/lockfiles or resolve conflicts wholesale.
 
@@ -130,7 +130,13 @@ to the template, copy whole trees/lockfiles or resolve conflicts wholesale.
   number. An existing child's version policy changes only in an explicitly scoped
   migration. During creation, remove inherited source release policy
   and guidance or replace them with the destination's own policy.
-  Preserve the child's own OpenSpec specs and changes. For Forge Template sources, keep
+  Preserve the child's own OpenSpec specs and changes. For Forge Template,
+  exclude provider registry adoption logs, evidence archives, release notes,
+  sync reports and provider OpenSpec planning from incoming changes. A child owns
+  its `docs/registry-sync.md`, `docs/registry-sync/` and `.sync-template/`. Record
+  deliberate exclusions (including removed integrations, generated schema and seeds)
+  once in its config deviations, with the paths, reason and evidence. On retries
+  update that decision and verify the exclusion in the resulting source. Keep
   template planning in `forge-specs`; remove older inherited records only after
   verifying their provenance and retaining customer adaptations. A shared path
   alone does not prove a record is disposable.

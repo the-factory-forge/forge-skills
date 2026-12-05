@@ -51,7 +51,7 @@ availability does not make this workflow applicable to non-Forge projects.
   only; do not silently substitute a different revision.
 - Read the shared `sync-template` skill from this library and the template's
   `AGENTS.md` from the pinned target, together with relevant shared contracts
-  and ADRs from `forge-specs`. Plugin behavior and
+  and ADRs from `forge-specs` when the change affects that contract. Plugin behavior and
   ADRs belong to `forge-registry`; template specs and change history live in
   `forge-specs`, while implementation and baseline ADRs stay in the pinned
   `forge-template`. Follow each owner's `AGENTS.md` to load relevant guidance.
@@ -77,7 +77,8 @@ local-work preservation requirements, both sync procedures and its verification
 commands. Keep template integration before registry adoption within each child.
 Serialize checks sharing ports or database resources. The coordinator reviews
 each returned diff and evidence, preserves existing work when integrating it,
-and owns shared inventory edits and the final per-project reports. Delegation
+and returns the final per-project reports. Each site owns its adoption evidence and
+sync decisions. Keep cross-site comparisons in the user handoff. Delegation
 does not add authority to commit, push, migrate live data or deploy.
 
 **Children may be at different states, even when their last recorded target is
@@ -217,7 +218,9 @@ explicit data-migration plan. Code completion does not mean VPS actions are done
   `.sync-template/report.html` through the shared skill. Include source/target,
   starting SHA, baseline evidence, remaining differences, applied changes,
   preserved local work, unresolved items and actual check results. Preserve
-  historical notes already embedded in the report.
+  the site’s verified historical evidence. Exclude provider logs and other sites’
+  decisions. Consolidate recurring exclusions in the site’s config deviations;
+  recheck source, schema and seeds for an excluded integration after both stages.
 - Mark incomplete children **partial**. Do not advance a fully-synchronized marker
   past unresolved work or treat a compared target as proof of integration. Carry
   intentional differences and outstanding omissions into the next reconciliation.
