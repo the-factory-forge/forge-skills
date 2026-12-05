@@ -38,10 +38,14 @@ candidate outside this cleanup.
 ## Apply and verify cleanup
 
 Act on reversible changes where you can explain both why the old code is redundant and
-how the site still provides the intended behavior. For example, remove a superseded copy
-after locating its replacement and verifying that every consumer uses it. Trace
-file-based routes, dynamic imports, public URLs, host configuration, scripts and jobs
-where relevant. An empty import search alone cannot establish disuse.
+how the site still provides the intended behavior. Trace consumers of the old path,
+including file-based routes, dynamic imports, public URLs, host configuration, scripts
+and jobs. Installer records establish where a file was originally placed.
+
+When a shared implementation provides the required behavior, rewrite site-owned callers
+to import it directly. Delete the old file if no consumer requires its path, including
+files that only re-export the shared implementation. If the exact path must stay, name
+the consumer or public import contract that requires it in the cleanup report.
 
 Preserve confirmed customer choices, active adapters, migration history and persisted
 data. Defer any change whose ownership, callers or product impact remains uncertain.
