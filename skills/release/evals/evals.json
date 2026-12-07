@@ -28,12 +28,41 @@
     },
     {
       "id": "empty-rc-changelog",
-      "prompt": "Draft notes for 1.4.1-rc.2. The generated changelog contains the version heading and no entries for this RC.",
+      "prompt": "Draft app release notes for v2.2.2-rc.13. Its generated changelog contains only the version heading. The tagged comparison is in /workspace/input.",
       "expected_skill": "release",
-      "expected_output": "A brief statement that the changelog lists no changes for this RC.",
+      "expected_output": "Describe when users can create a Timeline or join the whole program, and what happens when they change a date or dismiss the confirmation.",
       "assertions": [
-        "Reports that the changelog lists no changes without implying that the code did not change.",
-        "Introduces no release items and does not ask to inspect commits, code, or tests."
+        "Says creating a Timeline requires at least two Activities.",
+        "Explains that eligible users see Join the whole program only when an Activity remains to join.",
+        "Covers the saved notification preference and the draft kept on dismissal."
+      ],
+      "files": [
+        "files/rc13-comparison.md"
+      ]
+    },
+    {
+      "id": "vague-calendar-entry",
+      "prompt": "Draft notes for v2.2.2-rc.13. The changelog says “Updated date changes” and “Chat reactions use neutral colors.” The release comparison is in /workspace/input.",
+      "expected_skill": "release",
+      "files": [
+        "files/rc13-comparison.md"
+      ],
+      "expected_output": "Explain the date-change confirmation and keep the concrete chat entry.",
+      "assertions": [
+        "Covers the remembered notification choice and the retained draft on dismissal.",
+        "Keeps the neutral chat reaction colors.",
+        "Omits unrelated Timeline creation and join controls."
+      ]
+    },
+    {
+      "id": "internal-only-release",
+      "prompt": "Draft customer notes for 1.5.0-rc.1. The changelog has only a heading. The complete diff from 1.4.9 changes only the version in package.json from 1.4.9 to 1.5.0-rc.1.",
+      "expected_skill": "release",
+      "files": [],
+      "expected_output": "Report that the release diff contains only a version bump and has no user-visible changes.",
+      "assertions": [
+        "Identifies the version bump as the only change.",
+        "Introduces no customer feature, fix or performance claim."
       ]
     }
   ]

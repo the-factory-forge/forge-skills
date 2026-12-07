@@ -31,7 +31,7 @@ defaults when they match the project. For an untouched previous version:
    Confirm the exact target. Do not add `--prerelease rc`, which can advance an
    already resolved RC target.
 2. Generate the candidate once without `--dry-run`, using the storage option above.
-   Finish the notes from the changelog. Run required checks and `git diff --check`
+   Finish the notes using [Prepare the notes](../SKILL.md#prepare-the-notes). Run required checks and `git diff --check`
    against the release files.
 3. Stage only exact release files and repository-stored notes. Commit only those
    paths with `git commit --only`, preserving unrelated staging. Isolate unrelated

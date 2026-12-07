@@ -1,8 +1,8 @@
 # Forge child releases
 
-Use the child's own changelog for release notes and its repository for adoption
-evidence. A provider release describes available changes. Include customer outcomes
-only when this child's source, checks and sync records establish them. Apply this version policy to a
+Use the child's repository for adoption evidence and release-note content. A provider
+release describes available changes. Include customer outcomes only when this child's
+source, checks and sync records establish them. Apply this version policy to a
 verified Forge Template child only when this guide is selected in the
 child's release `guides`, or its own instructions explicitly adopt this policy.
 Sync records alone do not opt an existing site into different versioning.
@@ -93,9 +93,9 @@ is `1.3.0-rc.1`, and its stable release is `1.3.0` after child checks pass.
 ## Prepare child notes
 
 Follow [Prepare the notes](../SKILL.md#prepare-the-notes) using this child's
-changelog for its release interval. Include foundation updates, migrations or
-limitations only when the child changelog lists them. Use sync records and the
-published parent tag for the version checks above.
+changelog and, when it is missing, empty or vague, the child's release diff.
+Include foundation changes and migration requirements only when the child
+actually ships them. Parent release notes alone cannot establish adoption.
 
 Return to the release skill for checks, commit/tag, publication and retry handling.
 All existing prerequisites apply, including installed `i-have-adhd`. `--local`

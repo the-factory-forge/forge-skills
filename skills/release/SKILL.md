@@ -8,7 +8,7 @@ metadata:
 # Release
 
 For a notes-only request, go straight to [Prepare the notes](#prepare-the-notes).
-Use the supplied changelog, an existing entry or a read-only preview for the target.
+Use the same evidence rules for new notes and corrections to an existing release.
 
 A release request authorizes its version/files and local commit, plus an annotated
 tag unless repository configuration disables tagging. Read `.release/config.json`
@@ -124,10 +124,9 @@ Reject malformed versions, conflicting inputs, and downgrades. If the target alr
 
 ## Prepare the notes
 
-Use only the project's changelog for note content. Keep each entry's scope and
-grouping, including any stated breaking changes, migrations or limits. Rephrase
-for the audience without inferring benefits or expanding a terse entry. Never
-search commit logs, PRs, code, diffs, tests or upstream releases for more changes.
+Start with the project's changelog. Keep concrete entries grouped as written,
+including any breaking changes, migrations and limits. Each public bullet should
+tell a reader what they can do or what they will see change.
 
 1. Read the target changelog entry or generate it with the selected release process.
    For a child site, use the child's own changelog.
@@ -136,8 +135,21 @@ search commit logs, PRs, code, diffs, tests or upstream releases for more change
    RC for this series. For stable, cover the changelog since the previous stable,
    including RC entries, and list overlapping changes once. For a first release,
    use the entries through the target.
-3. If the entry is unavailable, ask for it. If the entry lists no changes,
-   report that and leave the list empty.
+3. If the entry is missing, empty or only names an area (such as “Updated calendars”),
+   inspect the destination repository’s release diff. Use the preceding release on
+   this branch for an RC, or the preceding stable release for a stable one. Compare
+   that base to the exact target tag for published notes or to the verified candidate
+   commit before tagging: `git diff <base> <target>`. For a first release, compare
+   the target tree to an empty tree. Exclude later commits and unrelated local edits.
+4. For an empty entry, look across the interval for user-visible changes. For a
+   vague bullet, inspect the relevant paths and keep concrete neighboring entries
+   intact. Read the before-and-after behavior and use tests to confirm conditions
+   such as platform, permissions or defaults. Include only observable changes
+   supported by the comparison. Omit version bumps, refactors and test-only edits
+   from user notes unless they change a documented user action.
+5. If the comparison shows only internal work, report that finding in the handoff.
+   If the comparison is unavailable, ask for the missing tag or patch and flag
+   any unverified claim. An empty changelog alone cannot establish an empty release.
 
 - Follow `notes.storage` and the configuration reference. GitHub-only notes stay in private Git metadata and never enter a release commit. Otherwise use the project's established release-note path and format, discovered from its release guide, existing notes, or release-note consumer. Update an index only if the project uses one, preserving its schema and ordering. Only when neither configuration nor an existing notes convention applies, use a root `CHANGELOG.md`. Let configured changelog tooling generate its version entry instead of adding a duplicate manually.
 - Write the notes using the loaded `i-have-adhd` skill, preserving the project's required format, copywriting guidance and character limits. Verify character limits with `wc -m`.
@@ -148,7 +160,7 @@ search commit logs, PRs, code, diffs, tests or upstream releases for more change
 Run the selected project process in its declared order, or use the
 [default process](references/default-process.md#update-and-commit) when no project
 process exists. Custom preparation replaces the default bump/commit/tag commands;
-never run both. Use the changelog preview or generated entry to finish the notes
+never run both. Finish the notes using [Prepare the notes](#prepare-the-notes)
 before committing. Run required candidate checks before committing/tagging, then
 verify the created commit and tag under Verify below.
 
