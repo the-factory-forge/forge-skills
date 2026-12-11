@@ -19,8 +19,9 @@ Status: active. Audience: contributors and AI agents working on Corner projects.
   belong to [Forge home specs](https://github.com/the-factory-forge/home/blob/main/specs/AGENTS.md).
   Template implementation and baseline ADRs remain in
   [forge-template](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-specifications).
-  Keep reusable prompts and agent roles in
-  [Harness](https://github.com/the-corner-inc/harness).
+  Keep standalone prospecting and SEO prompts in
+  [Forge home's prompt catalog](https://github.com/the-factory-forge/home/blob/main/prompts/README.md).
+  Keep a skill's optional worksheets and examples alongside its instructions.
 - A product-specific skill can live here when several projects need it; its
   description must make that scope clear. Forge rules do not apply to every project.
 
@@ -117,8 +118,7 @@ skill; project-specific instructions remain in the consuming repository.
 
 ## Migrating from Harness
 
-`factories-sync` (formerly `bulk-sync`) now lives here. Harness no longer contains
-a `skills/` directory. Update references and reinstall it from this source in
+`factories-sync` (formerly `bulk-sync`) now lives here. Update references and reinstall it from this source in
 projects that use the batch workflow:
 
 ```sh

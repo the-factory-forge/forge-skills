@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Use `marketing-reporting` to turn analytics, ad spend and customer feedback into client, internal and Google Ads reports. Export the Markdown reports as PDFs when needed.
+- Use `website-brief-build` to prepare a sourced customer brief, build a new Forge site or rebuild an existing one. For rebuilds, it maps old URLs to their destinations and checks redirects.
+- Fleet sync now excludes Forge home from its customer inventory. Template sync leaves MCP client setup to each project.
+
 ## 0.1.26
 
 Template sync, fleet sync and child release guidance now use the shared contracts in Forge home’s `specs/` directory.

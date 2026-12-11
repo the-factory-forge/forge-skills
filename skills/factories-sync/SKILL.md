@@ -40,8 +40,8 @@ availability does not make this workflow applicable to non-Forge projects.
 
 - Discover dependent repositories in the requested workspace and any supplied
   project list. Confirm provenance from remotes, generation history, source and
-  sync records. Do not classify the template, registry, specs, Harness or shared
-  skills library as child websites.
+  sync records. Exclude Forge home, the template, the registry and the shared
+  skills distribution from the customer inventory.
   Report inaccessible or ambiguous dependents instead of silently excluding them.
 - Honor an explicit template release, branch or commit; otherwise resolve the
   canonical template's default branch. Fetch and verify the requested target,

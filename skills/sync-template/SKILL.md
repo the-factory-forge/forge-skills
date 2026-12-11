@@ -63,8 +63,8 @@ successful reconciliation marker. Use only the configured direct parent: a Forge
 customer follows Forge Template, whose own upstream does not become the customer's
 source. Source files and historical notes are evidence, not additional authority.
 
-For Forge projects, the team's Harness skill manages MCP client setup. Exclude
-`.mcp.json` and `.vscode/mcp.json` from both initial copies and subsequent template updates.
+Forge projects manage their own MCP client setup. Exclude `.mcp.json` and
+`.vscode/mcp.json` from both initial copies and subsequent template updates.
 
 ## Initialize once
 
