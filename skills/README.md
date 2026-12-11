@@ -1,7 +1,9 @@
 # Skill Catalog
 
-The **Forge Skills** Codex plugin bundles the skills below. Add new skills as
-`<skill-name>/SKILL.md` and list them here; the plugin discovers them automatically.
+The **Forge Skills** Codex plugin bundles the skills below. In Forge home, create
+`skills/<skill-name>/SKILL.md`, list it here and append `./<skill-name>` to the
+`skills` array in `skills/.codex-plugin/plugin.json`. This array selects the
+skills included in each public release.
 
 | Skill                                               | Purpose                                                                                                                                        | Scope                                                                                                                             |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,10 +17,10 @@ The **Forge Skills** Codex plugin bundles the skills below. Add new skills as
 | [setup-github-access](setup-github-access/SKILL.md) | Set up a dedicated customer GitHub App and prepare protected direct-access credentials.                                                     | Forge customer Support issue linkage; GitHub-only requests leave VPS and Dokploy setup to the user.                               |
 
 `factories-sync` was formerly named `bulk-sync` in Harness.
-This repository owns its maintained source.
+Forge home maintains its source and publishes it with the other Forge skills.
 
 Registry synchronization stays in its source repository:
 
 - [Registry updates](https://github.com/the-factory-forge/forge-registry/blob/main/.agents/skills/sync-from-forge-registry/SKILL.md): selected registry source into a site.
 
-See the [repository README](../README.md) for installation and contribution rules.
+See the [Forge Skills guide](https://github.com/the-factory-forge/forge-skills#readme) for installation and contribution rules. Maintainers can read `SKILLS.md` in Forge home for the version alongside their changes.

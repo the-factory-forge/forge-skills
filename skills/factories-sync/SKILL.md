@@ -10,7 +10,7 @@ metadata:
 Coordinate template and registry updates across the requested dependent Forge
 projects. For each child, sync from `forge-template` first, then `forge-registry`:
 the pinned template defines how registry items integrate with the host application.
-`forge-skills` owns this bulk workflow and the shared
+Forge home maintains this bulk workflow and the shared
 [per-project sync-template procedure](../sync-template/SKILL.md). Locate the
 template, registry and
 [forge-specs](https://github.com/the-factory-forge/forge-specs) (commonly checked out

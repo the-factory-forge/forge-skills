@@ -1,8 +1,7 @@
 # AI agent start here
 
-This repository owns shared agent skills for The Corner Factory SA projects.
-Read [README.md](README.md) and the [catalog](skills/README.md), then load only
-the skill and resources relevant to the task.
+Forge home owns the shared agent skills for The Corner Factory SA projects.
+Read `SKILLS.md` and `skills/README.md` in Forge home, or the public [skill guide](https://github.com/the-factory-forge/forge-skills#readme) and [catalog](https://github.com/the-factory-forge/forge-skills/blob/main/skills/README.md). Load only the skill and resources relevant to the task.
 
 ## Ownership and navigation
 
@@ -22,7 +21,7 @@ for shared contracts and template specs and change history. Reference their reco
 
 ## Editing skills
 
-Follow [Add or change a skill](README.md#add-or-change-a-skill) for naming,
+Follow [Add or change a skill](https://github.com/the-factory-forge/forge-skills#add-or-change-a-skill) in the skill guide for naming,
 frontmatter, portable resources, catalog updates and publication metadata.
 Preserve workflow intent, applicability and authorization boundaries. Read each
 consuming project's instructions, scripts and configuration before operating on it.

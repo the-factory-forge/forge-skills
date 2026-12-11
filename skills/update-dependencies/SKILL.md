@@ -9,7 +9,7 @@ metadata:
 
 Deliver a working, reviewable dependency update using the destination repository's package manager, version policy, and checks. Improve the application's use of updated libraries while preserving client customizations and behavior unless a change is explicitly approved.
 
-The canonical source is `forge-skills/skills/update-dependencies/`. Read the destination's current instructions and scripts; preserve its application foundation and customer customizations. Template synchronization and registry-source adoption use their provider-owned sync skills when requested.
+Forge home maintains this skill in `skills/update-dependencies/`. Read the destination's current instructions and scripts; preserve its application foundation and customer customizations. Template synchronization and registry-source adoption use their provider-owned sync skills when requested.
 
 ## Establish scope and baseline
 

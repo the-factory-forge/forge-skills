@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.25
+
+Forge Skills now ships from the Forge home repository. The public marketplace, plugin name and individual skill URLs stay the same. Local installs from home load only the skills package. The release skill also asks maintainers to inspect the release diff when changelog notes lack detail.
+
 ## 0.1.23
 
 `clean-project` now updates site-owned callers to import the shared implementation

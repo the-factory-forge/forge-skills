@@ -1,7 +1,7 @@
 # The Forge Skills
 
 Shared agent skills for **Forge** projects, maintained by **The Corner Factory SA**.
-This repository packages our own workflows as an installable Codex plugin.
+The team maintains the skills in Forge home and publishes them as an installable Codex plugin through [forge-skills](https://github.com/the-factory-forge/forge-skills).
 
 Status: active. Audience: contributors and AI agents working on Corner projects.
 
@@ -26,14 +26,15 @@ Status: active. Audience: contributors and AI agents working on Corner projects.
 
 ## Layout
 
-```text
-AGENTS.md                           Instructions for maintaining this library
-.agents/plugins/marketplace.json     Codex marketplace catalog
-.codex-plugin/plugin.json            Forge Skills plugin metadata and version
-assets/forge-logo.png               Forge logo for the plugin listing and composer
-skills/README.md                    Skill catalog
-skills/<skill-name>/SKILL.md         One entry point per skill
-```
+Each workflow lives at `skills/<skill-name>/SKILL.md` in both checkouts. The Codex marketplace catalog is at `.agents/plugins/marketplace.json`.
+
+| File | Forge home (source) | forge-skills (public release) |
+| --- | --- | --- |
+| Installation guide | `SKILLS.md` | `README.md` |
+| Maintenance instructions | `skills/AGENTS.md` | `AGENTS.md` |
+| Plugin metadata and version | `skills/.codex-plugin/plugin.json` | `.codex-plugin/plugin.json` |
+| Plugin logo | `skills/assets/forge-logo.png` | `assets/forge-logo.png` |
+| Changelog and MIT license | `skills/CHANGELOG.md`, `skills/LICENSE` | `CHANGELOG.md`, `LICENSE` |
 
 See the [skill catalog](skills/README.md). Each skill may include `scripts/`,
 `references/`, or `assets/` when its workflow needs them.
@@ -50,7 +51,7 @@ python3 -m unittest discover -s skills/release/scripts -p 'test_*.py'
 
 The [release preflight](skills/release/references/preflight.md) collects local
 release evidence without changing files, running project commands or contacting remotes.
-The release-skill CI workflow runs these tests on changes to the skill or its workflow.
+The [release-skill CI workflow](.github/workflows/check-release.yml) runs these tests on changes to the skill or its workflow.
 
 To evaluate the release skill locally with SkillEvaluator, run
 `skillevaluator tier1 skills/release --no-llm --pii-waivers skillevaluator-pii-waivers.yml`.
@@ -58,15 +59,14 @@ The waivers cover three GitHub SSH addresses in the preflight test fixtures.
 
 ## Install in Codex
 
-Once these files are published to GitHub, add the marketplace and install the
-plugin:
+Add the public Forge marketplace and install the plugin:
 
 ```sh
 codex plugin marketplace add the-factory-forge/forge-skills
 codex plugin add forge-skills@forge
 ```
 
-For unpublished changes, run from this checkout instead:
+To install from a local copy, run these commands at the root of your Forge home checkout:
 
 ```sh
 codex plugin marketplace add .
@@ -74,11 +74,9 @@ codex plugin add forge-skills@forge
 ```
 
 Restart the Codex app, then look for **Forge** in the Plugins marketplace picker
-and **Forge Skills** in its plugin list. GitHub installation requires read access
-to this repository.
+and **Forge Skills** in its plugin list.
 
-The plugin bundles every skill under `skills/`; each skill's description defines
-when it applies. Codex installs a cached copy, so source edits require a plugin
+The plugin bundles the skills listed in the [catalog](skills/README.md). Each skill's description defines when it applies. Codex installs a cached copy, so source edits require a plugin
 refresh or reinstall before testing them in a new chat.
 
 The packaging follows the single-bundle approach in
@@ -89,7 +87,7 @@ The packaging follows the single-bundle approach in
 
 Install only the skills relevant to the destination project. With Node.js and
 the [Skills CLI](https://github.com/vercel-labs/skills), run from that project's
-root after the skills have been published to this repository:
+root:
 
 ```sh
 npx skills add the-factory-forge/forge-skills --list
@@ -102,14 +100,14 @@ the current project by default; omit `--global`. Prefer a project's existing
 Skills CLI script when it already has one, and retain its generated skill source
 lockfile and discovery paths according to that project's conventions.
 
-For unpublished local changes, use a local checkout as the source:
+For a local installation, point the CLI directly at the skill package so discovery stays inside it:
 
 ```sh
-npx skills add /path/to/forge-skills --list
-npx skills add /path/to/forge-skills
+npx skills add /path/to/home/skills --list
+npx skills add /path/to/home/skills
 ```
 
-The path above is a placeholder for your checkout. Without an installer, an agent
+Replace `/path/to/home` with your Forge home checkout. Without an installer, an agent
 can read the chosen `skills/<skill-name>/SKILL.md` directly and follow its linked
 resources. Cloning this library alone does not install skills into other projects.
 
@@ -127,8 +125,7 @@ projects that use the batch workflow:
 npx skills add the-factory-forge/forge-skills --skill factories-sync --skill sync-template
 ```
 
-Use the local checkout path instead of the GitHub source until these changes are
-published. Select the project's existing agent targets. Before replacing an
+Use the local `/path/to/home/skills` path to test unpublished changes. Select the project's existing agent targets. Before replacing an
 installed skill, preserve and compare local customizations. Let the installer
 update its source lockfile, then verify the source, discovery paths, and linked
 resources. Run only the command for each skill the project needs. Moving the
@@ -162,14 +159,9 @@ provider-release checks and uses this procedure for each child before invoking
 the registry-owned sync procedure with the template's integration guidance.
 
 Use the shared [sync-template skill](skills/sync-template/SKILL.md) directly from
-this checkout until publication and plugin refresh. Keep project-specific decisions
+this checkout to test changes before publication and plugin refresh. Keep project-specific decisions
 in the destination; do not recreate repository-local copies. Registry synchronization
 remains in `forge-registry`. Up4it's existing dependency skill is outside this migration.
-
-After publication, use this repository as the source when reinstalling the common
-skills, preserving local edits and letting the installer update source locks and
-discovery paths. Until then, use the actual local checkout path as shown above.
-Existing customer and global installations are not changed by moving the source.
 
 Forge child sites can select the [child-release policy](skills/release/references/child-sites.md)
 through their release configuration's existing `guides`. Their major/minor follows
@@ -197,14 +189,17 @@ selects this policy; existing sites require an explicitly scoped migration.
 3. Keep the skill portable: use the destination's own instructions and tooling,
    discover repository paths, and link authoritative specifications instead of
    duplicating them. Do not include credentials or customer data.
-4. Add the skill to the catalog. Validate frontmatter, relative links, and
-   installer discovery; exercise changed helpers with safe inputs. For a workflow
-   change, check a representative request and report anything untested.
-5. Bump `version` in `.codex-plugin/plugin.json` when publishing skill changes.
-   The plugin already discovers `skills/`; adding a skill does not require another
-   marketplace entry. Keep the plugin name and marketplace name stable for updates.
+4. Add the skill to the catalog. Append `./<skill-name>` to the `skills` array in
+   Forge home's `skills/.codex-plugin/plugin.json`. Codex loads those directories
+   locally, and the publisher exports only skills registered in that array.
+5. Validate frontmatter, relative links and installer discovery. Exercise changed
+   helpers with safe inputs. For a workflow change, check a representative
+   request and report anything untested.
+6. Bump `version` in the Forge home plugin manifest when publishing skill changes.
+   The public release uses `./skills/` for discovery. Keep the plugin name and
+   marketplace name stable for updates.
 
-Copyright (c) 2026 The Corner Factory SA. Licensed under the [MIT License](LICENSE).
+Copyright (c) 2026 The Corner Factory SA. The skill package is licensed under the [MIT License](https://github.com/the-factory-forge/forge-skills/blob/main/LICENSE).
 Free to use, modify, and redistribute, including commercially, provided the
 copyright and permission notices are retained. Provided "as is", without warranty;
 see the license for the liability disclaimer.
