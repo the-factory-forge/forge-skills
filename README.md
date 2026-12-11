@@ -11,12 +11,12 @@ Status: active. Audience: contributors and AI agents working on Corner projects.
 - Keep project-specific context, configuration, and workflows in their project.
 - Keep company requirements in
   [the-corner-factory-specs](https://github.com/the-corner-inc/the-corner-factory-specs),
-  shared Forge contracts and ADRs in [forge-specs](https://github.com/the-factory-forge/forge-specs),
+  shared Forge contracts and ADRs in [Forge home specs](https://github.com/the-factory-forge/home/tree/main/specs),
   and Up4it requirements in [up4it-spec](https://github.com/the-corner-inc/up4it-spec).
   Plugin behavior, showroom rules and their ADRs belong to
   [forge-registry](https://github.com/the-factory-forge/forge-registry/blob/main/AGENTS.md#shared-forge-specifications);
   application, stack, website-creation and template release specs and change history
-  belong to [forge-specs](https://github.com/the-factory-forge/forge-specs/blob/main/AGENTS.md).
+  belong to [Forge home specs](https://github.com/the-factory-forge/home/blob/main/specs/AGENTS.md).
   Template implementation and baseline ADRs remain in
   [forge-template](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-specifications).
   Keep reusable prompts and agent roles in

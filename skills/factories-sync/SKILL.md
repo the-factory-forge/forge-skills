@@ -12,9 +12,8 @@ projects. For each child, sync from `forge-template` first, then `forge-registry
 the pinned template defines how registry items integrate with the host application.
 Forge home maintains this bulk workflow and the shared
 [per-project sync-template procedure](../sync-template/SKILL.md). Locate the
-template, registry and
-[forge-specs](https://github.com/the-factory-forge/forge-specs) (commonly checked out
-as `forge-spec`) from the workspace and verified remotes. Shared-library
+template and registry from their Git remotes, and the
+[shared specs](https://github.com/the-factory-forge/home/tree/main/specs) in Forge home’s `specs/` directory. Shared-library
 availability does not make this workflow applicable to non-Forge projects.
 
 ## Verify provider releases first
@@ -51,9 +50,9 @@ availability does not make this workflow applicable to non-Forge projects.
   only; do not silently substitute a different revision.
 - Read the shared `sync-template` skill from this library and the template's
   `AGENTS.md` from the pinned target, together with relevant shared contracts
-  and ADRs from `forge-specs` when the change affects that contract. Plugin behavior and
+  and ADRs from Forge home’s `specs/` when the change affects that contract. Plugin behavior and
   ADRs belong to `forge-registry`; template specs and change history live in
-  `forge-specs`, while implementation and baseline ADRs stay in the pinned
+  Forge home’s `specs/`, while implementation and baseline ADRs stay in the pinned
   `forge-template`. Follow each owner's `AGENTS.md` to load relevant guidance.
   Inspect template source at the same revision; a dirty or differently checked-out
   template is not the target.

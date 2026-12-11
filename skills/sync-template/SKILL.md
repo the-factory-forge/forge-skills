@@ -137,7 +137,7 @@ to the template, copy whole trees/lockfiles or resolve conflicts wholesale.
   deliberate exclusions (including removed integrations, generated schema and seeds)
   once in its config deviations, with the paths, reason and evidence. On retries
   update that decision and verify the exclusion in the resulting source. Keep
-  template planning in `forge-specs`; remove older inherited records only after
+  template planning in Forge home’s `specs/`; remove older inherited records only after
   verifying their provenance and retaining customer adaptations. A shared path
   alone does not prove a record is disposable.
   Path lists locate a concern;

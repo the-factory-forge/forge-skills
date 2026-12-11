@@ -9,7 +9,7 @@ Sync records alone do not opt an existing site into different versioning.
 Read the sync report for pending new-site release setup before preparation. An
 explicitly recorded setup blocker must be resolved even when no release config
 exists; absence of that config is not a fallback to inherited source versioning.
-The [shared contract](https://github.com/the-factory-forge/forge-specs/blob/main/openspec/specs/child-site-releases/spec.md)
+The [shared contract](https://github.com/the-factory-forge/home/blob/main/specs/openspec/specs/child-site-releases/spec.md)
 defines the child version policy. Resolve that checkout locally when available.
 
 ## Configure a new child
