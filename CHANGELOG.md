@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+Fleet sync now checks how each site runs migrations before recommending manual steps. Reports distinguish automatic upgrades, manual actions and unverified behavior.
+
 ## 0.2.0
 
 - Use `marketing-reporting` to turn analytics, ad spend and customer feedback into client, internal and Google Ads reports. Export the Markdown reports as PDFs when needed.

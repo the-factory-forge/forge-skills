@@ -175,6 +175,27 @@ or field names into this workflow. For identity and development-origin changes:
   not establish registry adoption. Mark the registry stage not applicable when
   no registry items are installed.
 
+## Verify who runs migrations
+
+For each migration, even when environment variables stay unchanged, trace the
+site’s production startup from the Dockerfile through Compose or Dokploy
+overrides to the effective entrypoint and migration runner. Check separate
+deployment jobs and distinguish first-time setup from upgrades.
+
+Record the classification and supporting paths in the site’s sync records and
+handoff. The coordinator independently checks each delegated conclusion against
+the production configuration before recommending operator actions.
+
+- **Automatic** — identify which step applies pending migrations, when it runs
+  and what happens on failure. Leave execution to that step.
+- **Manual** — give the operator steps and timing only when the deployment
+  workflow establishes that a separate action is required.
+- **Unverified** — identify the missing evidence and how to check it.
+
+Report backup and rollback precautions separately. Distinguish configured
+behavior from a verified live deployment. Never infer execution from a migration
+file, a local test or a preflight check alone.
+
 ## Report environment changes for VPS migration
 
 For every child whose environment contract, sanitized example, Compose settings,
