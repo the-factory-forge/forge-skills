@@ -11,14 +11,12 @@ Status: active. Audience: contributors and AI agents working on Corner projects.
 - Keep project-specific context, configuration, and workflows in their project.
 - Keep company requirements in
   [the-corner-factory-specs](https://github.com/the-corner-inc/the-corner-factory-specs),
-  shared Forge contracts and ADRs in [Forge home specs](https://github.com/the-factory-forge/home/tree/main/specs),
+  shared Forge contracts and decisions in [Forge home](https://github.com/the-factory-forge/home/blob/main/docs/README.md),
   and Up4it requirements in [up4it-spec](https://github.com/the-corner-inc/up4it-spec).
-  Plugin behavior, showroom rules and their ADRs belong to
-  [forge-registry](https://github.com/the-factory-forge/forge-registry/blob/main/AGENTS.md#shared-forge-specifications);
-  application, stack, website-creation and template release specs and change history
-  belong to [Forge home specs](https://github.com/the-factory-forge/home/blob/main/specs/AGENTS.md).
-  Template implementation and baseline ADRs remain in
-  [forge-template](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-specifications).
+  [Forge Registry](https://github.com/the-factory-forge/forge-registry/blob/main/AGENTS.md#shared-forge-contracts)
+  owns plugin behavior and showroom guidance.
+  [Forge Template](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-contracts)
+  owns its application stack, implementation and baseline decisions.
   Keep standalone prospecting and SEO prompts in
   [Forge home's prompt catalog](https://github.com/the-factory-forge/home/blob/main/prompts/README.md).
   Keep a skill's optional worksheets and examples alongside its instructions.
@@ -187,7 +185,7 @@ selects this policy; existing sites require an explicitly scoped migration.
    ```
 
 3. Keep the skill portable: use the destination's own instructions and tooling,
-   discover repository paths, and link authoritative specifications instead of
+   discover repository paths, and link the owning project's guidance instead of
    duplicating them. Do not include credentials or customer data.
 4. Add the skill to the catalog. Append `./<skill-name>` to the `skills` array in
    Forge home's `skills/.codex-plugin/plugin.json`. Codex loads those directories

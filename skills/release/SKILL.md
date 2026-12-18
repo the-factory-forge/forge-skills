@@ -92,6 +92,7 @@ Before editing release files, load the checks for the planned hosted phase:
 
 ## Establish the release
 
+- For `forge-template` and `forge-registry`, follow [Release Forge source](https://github.com/the-factory-forge/home/blob/main/docs/workflows/release-source.md). Check the version against the highest impact on consumers, review the full diff for migrations and adoption steps, and verify the repository's immutability setting before stable publication.
 - Read the configuration, its guides, repository instructions, release guide, and copywriting guidance when present. Verify the configured repository against the destination remote before any release mutation. Inspect its scripts and configuration to identify version sources, release-note locations, tag conventions, and validation commands.
 - Inspect the branch, worktree, current version, recent release tags, and any existing release candidate. Use the project's authoritative version source, such as `VERSION` or configured package files; private package versions and legacy tags may belong to a separate version sequence. An unpublished local candidate is not evidence of a completed release.
 - Read `packageFiles` and `bumpFiles` when the project configures `commit-and-tag-version`. Otherwise follow its documented version files and manual release process; do not assume every package version tracks the repository release.

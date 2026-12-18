@@ -67,6 +67,10 @@ source. Source files and historical notes are evidence, not additional authority
 
 Forge projects manage their own MCP client setup. Exclude `.mcp.json` and
 `.vscode/mcp.json` from both initial copies and subsequent template updates.
+Older Forge releases can reference retired planning tools. When copying or
+updating guidance, remove those setup steps and point shared rules to the
+[current Forge documentation](https://github.com/the-factory-forge/home/blob/main/docs/README.md).
+Keep implementation instructions tied to the pinned source.
 
 ## Initialize once
 
@@ -79,7 +83,7 @@ ownership is unclear. Check symlinks/submodules before copying; do not follow pa
 outside the source snapshot. For Forge Template, use the [foundation exporter](scripts/export-forge-foundation.sh)
 to create the initial tree in an empty destination. It accepts the provider checkout
 and verified revision and writes a tar archive to stdout. List its members before extracting.
-Keep the site's OpenSpec config and initialize its own tracking and registry records.
+Initialize the site's own tracking and registry records.
 For an already generated tree, compare overlapping records with the exact provider
 revision. Remove only verified inherited content after retaining any site-owned additions.
 Run the new app's relevant
@@ -133,14 +137,14 @@ to the template, copy whole trees/lockfiles or resolve conflicts wholesale.
   number. An existing child's version policy changes only in an explicitly scoped
   migration. During creation, remove inherited source release policy
   and guidance or replace them with the destination's own policy.
-  Preserve the child's own OpenSpec specs and changes. For Forge Template,
-  exclude provider registry adoption logs, evidence archives, release notes,
-  sync reports and provider OpenSpec planning from incoming changes. A child owns
+  Preserve the child's plans and decisions. For Forge Template, exclude provider
+  registry adoption logs, evidence archives, release notes, sync reports and
+  planning files from incoming changes. A child owns
   its `docs/registry-sync.md`, `docs/registry-sync/` and `.sync-template/`. Record
   deliberate exclusions (including removed integrations, generated schema and seeds)
   once in its config deviations, with the paths, reason and evidence. On retries
-  update that decision and verify the exclusion in the resulting source. Keep
-  template planning in Forge home’s `specs/`; remove older inherited records only after
+  update that decision and verify the exclusion in the resulting source.
+  Remove older inherited records only after
   verifying their provenance and retaining customer adaptations. A shared path
   alone does not prove a record is disposable.
   Path lists locate a concern;

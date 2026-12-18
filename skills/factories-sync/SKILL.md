@@ -12,9 +12,7 @@ projects. For each child, sync from `forge-template` first, then `forge-registry
 the pinned template defines how registry items integrate with the host application.
 Forge home maintains this bulk workflow and the shared
 [per-project sync-template procedure](../sync-template/SKILL.md). Locate the
-template and registry from their Git remotes, and the
-[shared specs](https://github.com/the-factory-forge/home/tree/main/specs) in Forge home’s `specs/` directory. Shared-library
-availability does not make this workflow applicable to non-Forge projects.
+template and registry from their Git remotes. Use this workflow only for Forge sites.
 
 ## Verify provider releases first
 
@@ -54,13 +52,10 @@ availability does not make this workflow applicable to non-Forge projects.
   targets. If remote verification fails, label the target as locally available
   only; do not silently substitute a different revision.
 - Read the shared `sync-template` skill from this library and the template's
-  `AGENTS.md` from the pinned target, together with relevant shared contracts
-  and ADRs from Forge home’s `specs/` when the change affects that contract. Plugin behavior and
-  ADRs belong to `forge-registry`; template specs and change history live in
-  Forge home’s `specs/`, while implementation and baseline ADRs stay in the pinned
-  `forge-template`. Follow each owner's `AGENTS.md` to load relevant guidance.
-  Inspect template source at the same revision; a dirty or differently checked-out
-  template is not the target.
+  `AGENTS.md` and source at the pinned revision. Follow `forge-registry` guidance
+  for plugin behavior and `forge-template` guidance for host integration.
+  For changes spanning repositories, consult the relevant
+  [shared contracts and decisions](https://github.com/the-factory-forge/home/blob/main/docs/README.md).
   If required guidance is unavailable, continue inventory and report the blocker
   before integrating affected sites.
 - Before changing any child, record its path, branch, starting SHA, dirty files,

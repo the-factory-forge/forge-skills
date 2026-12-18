@@ -18,11 +18,11 @@ class FoundationExportTest(unittest.TestCase):
             def git(*args):
                 return subprocess.check_output(["git", "-C", directory, *args], text=True).strip()
 
-            application = ["src/route.ts", "openspec/config.yaml", ".env.example", ".env.schema"]
+            application = ["src/route.ts", ".env.example", ".env.schema"]
             provider = [
                 "docs/registry-sync.md", "docs/registry-sync/forge-inventory-history.yaml",
                 ".sync-template/config.json", ".agents/configs/.sync-template/report.html",
-                "openspec/changes/example/tasks.md", "openspec/specs/stack/spec.md",
+                "openspec/config.yaml",
                 ".release/config.json", "docs/releases/v1.md", "MECHANICS.md",
                 ".env.local", ".mcp.json", ".vscode/mcp.json",
             ]

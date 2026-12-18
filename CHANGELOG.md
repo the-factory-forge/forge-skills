@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+Forge workflows now reference the shared contracts in Forge home's `docs/`. New sites omit retired planning files even when built from an older template release. Website checks cover Support setup, and child release notes account for every sync since the preceding release.
+
 ## 0.2.2
 
 Release syncs apply the inclusive language rule to every existing French and German translation, including site-owned copy. Fleet sync checks each website again after registry updates and reports coverage by locale.
@@ -16,7 +20,7 @@ Fleet sync now checks how each site runs migrations before recommending manual s
 
 ## 0.1.26
 
-Template sync, fleet sync and child release guidance now use the shared contracts in Forge home’s `specs/` directory.
+Template sync, fleet sync and child release guidance now use the shared contracts in Forge home.
 
 ## 0.1.25
 

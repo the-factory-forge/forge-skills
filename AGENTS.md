@@ -7,16 +7,14 @@ Read `SKILLS.md` and `skills/README.md` in Forge home, or the public [skill guid
 
 Registry synchronization belongs to `forge-registry`; template synchronization,
 batch synchronization, dependency updates and releases belong here. Each project
-owns its `.sync-template/` source, decisions and reports. Follow the shared
-[provider-owned skills contract](https://github.com/the-factory-forge/home/blob/main/specs/openspec/specs/the-forge/spec.md#requirement-provider-owned-skills).
+owns its `.sync-template/` source, decisions and reports.
 
-Find shared specifications in `specs/` at the root of Forge home. Use canonical links when local sources are
-unavailable and report inaccessible context. For specs and ADRs, follow the
-[Registry guide](https://github.com/the-factory-forge/forge-registry/blob/main/AGENTS.md#shared-forge-specifications)
-for plugins, the [Template guide](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-specifications)
-for application implementation and baseline ADRs, and
-[Forge Specs](https://github.com/the-factory-forge/home/blob/main/specs/AGENTS.md)
-for shared contracts and template specs and change history. Reference their records here.
+For shared contracts and architecture decisions, start with
+[Forge home](https://github.com/the-factory-forge/home/blob/main/docs/README.md).
+Follow the [Registry guide](https://github.com/the-factory-forge/forge-registry/blob/main/AGENTS.md#shared-forge-contracts)
+for plugins and the [Template guide](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-contracts)
+for application implementation and baseline decisions. Prefer local sources,
+use canonical links when needed and report inaccessible context.
 
 ## Editing skills
 

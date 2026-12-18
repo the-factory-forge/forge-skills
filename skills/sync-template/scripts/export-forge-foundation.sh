@@ -8,10 +8,11 @@ if [ "$#" != 2 ]; then
 fi
 
 revision=$(git -C "$1" rev-parse --verify --end-of-options "$2^{commit}")
+# Older pinned templates (including v0.0.4) still ship provider planning configuration.
 exec git -C "$1" archive --format=tar "$revision" -- . \
   ':(top,exclude).sync-template' ':(top,exclude).agents/configs/.sync-template' \
   ':(top,exclude)docs/registry-sync.md' ':(top,exclude)docs/registry-sync' \
-  ':(top,exclude)openspec/specs' ':(top,exclude)openspec/changes' \
+  ':(top,exclude)openspec' \
   ':(top,exclude).release' ':(top,exclude).agents/configs/.release' \
   ':(top,exclude).agents/.release.json' ':(top,exclude)docs/releases' \
   ':(top,exclude).mcp.json' ':(top,exclude).vscode/mcp.json' \

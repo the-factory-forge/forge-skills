@@ -9,8 +9,6 @@ Sync records alone do not opt an existing site into different versioning.
 Read the sync report for pending new-site release setup before preparation. An
 explicitly recorded setup blocker must be resolved even when no release config
 exists; absence of that config is not a fallback to inherited source versioning.
-The [shared contract](https://github.com/the-factory-forge/home/blob/main/specs/openspec/specs/child-site-releases/spec.md)
-defines the child version policy. Resolve that checkout locally when available.
 
 ## Configure a new child
 
@@ -94,8 +92,12 @@ is `1.3.0-rc.1`, and its stable release is `1.3.0` after child checks pass.
 
 Follow [Prepare the notes](../SKILL.md#prepare-the-notes) using this child's
 changelog and, when it is missing, empty or vague, the child's release diff.
-Include foundation changes and migration requirements only when the child
-actually ships them. Parent release notes alone cannot establish adoption.
+Review all syncs in that release interval and reread the upstream notes for
+corrections. Include each adopted change once with its upstream release link,
+verified tag and SHA, applicable migrations, checks and limitations. The latest
+sync report alone may miss earlier changes. For a first release, describe the
+child's actual foundation, features and omissions. Keep the parent's release
+history separate.
 
 Return to the release skill for checks, commit/tag, publication and retry handling.
 All existing prerequisites apply, including installed `i-have-adhd`. `--local`
