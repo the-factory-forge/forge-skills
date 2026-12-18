@@ -38,6 +38,11 @@ availability does not make this workflow applicable to non-Forge projects.
 
 ## Inventory first
 
+- For an all-sites sync, reconcile the inventory with
+  [Forge home's website list](https://github.com/the-factory-forge/home/blob/main/WEBSITES.md).
+  Include remote-only sites. Account for every entry in the handoff, including
+  pending repositories. Flag an unavailable list as incomplete coverage.
+  Keep explicitly named batches scoped to the requested sites.
 - Discover dependent repositories in the requested workspace and any supplied
   project list. Confirm provenance from remotes, generation history, source and
   sync records. Exclude Forge home, the template, the registry and the shared
@@ -73,7 +78,11 @@ delegation is unavailable, explain the limitation and continue sequentially.
 The coordinator verifies the provider release gate and pins the batch targets
 before dispatch. Each handoff includes those SHAs, the child's starting state,
 local-work preservation requirements, both sync procedures and its verification
-commands. Keep template integration before registry adoption within each child.
+commands. Assign each owner the [French and German review](../sync-template/SKILL.md#french-and-german-review)
+for the release. Apply the middle dot (`·`) rule to the child's root `AGENTS.md`
+and all existing translations in both languages, even on public-only sites or
+when neither provider has a relevant diff. Keep template integration before
+registry adoption within each child.
 Serialize checks sharing ports or database resources. The coordinator reviews
 each returned diff and evidence, preserves existing work when integrating it,
 and returns the final per-project reports. Each site owns its adoption evidence and
@@ -220,6 +229,12 @@ explicit data-migration plan. Code completion does not mean VPS actions are done
 
 ## Verify and record separately
 
+- Recheck the inclusive language rule and all French and German translations
+  on each final site tree after registry integration or when that stage is
+  inapplicable. Correct regressions from installed source or host overrides.
+  Report each locale as updated, already compliant, absent or pending with
+  evidence in the site's report. Keep blocked or analysis-only sites visible
+  as pending in the fleet summary and retry outstanding work on the next sync.
 - Capture relevant baseline failures before edits when feasible. Run each child's
   own lint/type checks, applicable unit tests, environment validation and affected
   browser journeys. Retain stronger local correctness/security fixes when updating

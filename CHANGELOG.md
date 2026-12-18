@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+Release syncs apply the inclusive language rule to every existing French and German translation, including site-owned copy. Fleet sync checks each website again after registry updates and reports coverage by locale.
+
 ## 0.2.1
 
 Fleet sync now checks how each site runs migrations before recommending manual steps. Reports distinguish automatic upgrades, manual actions and unverified behavior.

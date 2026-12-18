@@ -22,8 +22,10 @@ installation location. Editing this skill does not itself request an app update.
    Entries ending in `/` accept the whole folder. Prune them from baseline, target
    and destination inspections before listing, reading or diffing children. Use
    path-limited Git commands (e.g. append `-- . ':(top,exclude,literal)public'`
-   to a diff from the root, with one exclusion per accepted folder). Keep accepted
-   folders out of update operations. Report a relevant folder once by its root.
+   to a diff from the root, with one exclusion per accepted folder). The only
+   exception for inspecting and updating these folders is the destination-only
+   [French and German review](#french-and-german-review). Report each relevant
+   folder once by its root.
    Read destination instructions, manifests, in-scope source and prior sync records.
    Record the starting commit, branch and dirty paths. Preserve unrelated work;
    isolate overlapping updates in a worktree when useful and state what it excludes.
@@ -121,7 +123,8 @@ to the template, copy whole trees/lockfiles or resolve conflicts wholesale.
   removed. A custom database keeps its schema, data and applied migration history.
   An upstream fix affecting a detached concern becomes an explicit review item;
   do not silently restore the template implementation or ignore the finding.
-- Preserve customer copy, identity, locales, design, assets, domains, storage
+- Preserve customer copy apart from the [inclusive wording updates](#french-and-german-review)
+  below. Preserve identity, locales, design, assets, domains, storage
   prefixes, integrations and newer registry fixes. Preserve the child's
   root `.release/` directory or its older release configuration
   (`.agents/configs/.release/` or `.agents/.release.json`). Never import the parent's publication identity or
@@ -150,6 +153,36 @@ to the template, copy whole trees/lockfiles or resolve conflicts wholesale.
   Describe required variable changes and rebuild/restart/data-migration actions
   in the report. Test migrations with disposable data; local source updates do
   not authorize production operations.
+
+## French and German review
+
+For every full Forge website sync, including the next release, merge the pinned
+template's **Inclusive language** rule into the site's root `AGENTS.md` once,
+preserving local instructions.
+Apply it to **all existing French and German translations**, including regional
+variants, unchanged keys and site-only copy, even when the foundation is current.
+For analysis-only initialization or comparisons, report outstanding work without
+changing application files or instructions. Respect explicitly narrower requests.
+
+Trace the site's locale loaders and search for inline copy. Inspect destination
+translation sources even inside accepted folders such as `src/lib/i18n/`,
+`src/routes/`, `src/features/` and `public/`. Only make wording changes there.
+Keep these folders out of template imports and comparisons. Cover public pages,
+metadata, intranet, plugin names and overrides, accessible labels, errors,
+notifications and emails wherever present.
+
+Review references to people in context. Use neutral wording or the middle dot
+(`·`, U+00B7) with appropriate agreement, as in `un·e employé·e`, `les employé·e·s`,
+`Mitarbeiter·in` and `Mitarbeiter·innen`. Preserve customer meaning and tone,
+named individuals, quotations, already neutral terms, other languages, keys,
+placeholders, plural syntax, identifiers and URLs. Update affected test expectations.
+Flag inaccessible or externally managed translations for follow-up without
+changing live data.
+
+Recheck the full inventory for missed forms. Validate keys and placeholders,
+then exercise representative rendered copy in each present locale. Record locales,
+coverage, changes, exceptions and checks in the site's existing report, including
+evidence for already compliant or absent locales. Unresolved coverage stays partial.
 
 ## Verify and deliver
 
