@@ -9,10 +9,10 @@ Status: active. Audience: contributors and AI agents working on Corner projects.
 
 - Keep reusable skills and their required resources here.
 - Keep project-specific context, configuration, and workflows in their project.
-- Keep company requirements in
-  [the-corner-factory-specs](https://github.com/the-corner-inc/the-corner-factory-specs),
+- Keep company guidance in
+  [The Corner Factory home](https://github.com/the-corner-factory/the-corner-factory/blob/main/docs/README.md),
   shared Forge contracts and decisions in [Forge home](https://github.com/the-factory-forge/home/blob/main/docs/README.md),
-  and Up4it requirements in [up4it-spec](https://github.com/the-corner-inc/up4it-spec).
+  and Up4it product logic in [Up4it home](https://github.com/the-corner-factory/up4it).
   [Forge Registry](https://github.com/the-factory-forge/forge-registry/blob/main/AGENTS.md#shared-forge-contracts)
   owns plugin behavior and showroom guidance.
   [Forge Template](https://github.com/the-factory-forge/forge-template/blob/main/AGENTS.md#shared-forge-contracts)

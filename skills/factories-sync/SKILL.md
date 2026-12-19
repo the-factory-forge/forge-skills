@@ -41,6 +41,11 @@ template and registry from their Git remotes. Use this workflow only for Forge s
   Include remote-only sites. Account for every entry in the handoff, including
   pending repositories. Flag an unavailable list as incomplete coverage.
   Keep explicitly named batches scoped to the requested sites.
+- Run the [Registry drift check](../release/references/registry-drift.md)
+  against the verified Registry target for the selected websites. Give each
+  owner their pending components, shared dependencies and partial scopes.
+  Reconcile unknown paths against imports and site records. After publication
+  rerun for the updated sites and explain remaining gaps in the handoff.
 - Discover dependent repositories in the requested workspace and any supplied
   project list. Confirm provenance from remotes, generation history, source and
   sync records. Exclude Forge home, the template, the registry and the shared

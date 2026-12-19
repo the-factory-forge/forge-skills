@@ -8,7 +8,7 @@ Never print raw responses, PEMs, JWTs, tokens, webhook payloads or request heade
 ## Verify GitHub access
 
 1. Authenticate with this customer's App key. `GET /app` must match the intended
-   owner, App ID, slug, Issues write/Metadata read permissions and subscribed events.
+   owner, App ID, slug, Issues write, Metadata read and subscribed events.
    Resolve and verify the numeric `[bot]` user ID independently.
 2. Inspect the App webhook configuration privately: exact customer HTTPS origin
    plus `/api/supports/github-webhook`, active delivery and SSL verification.
@@ -18,11 +18,15 @@ Never print raw responses, PEMs, JWTs, tokens, webhook payloads or request heade
    installation settings or through paginated installation repository results.
    It must contain exactly this customer's repository. A token already narrowed
    to one repository cannot prove the installation's full scope.
-4. Request an installation token with the pinned repository ID and explicit Issues
-   write/Metadata read permissions. Privately check expiry and returned scope.
+4. Request one installation token for the pinned repository with only Issues
+   write and Metadata read. Check expiry and exact returned scope privately.
    Read the repository using that token and verify private visibility, exact ID
    and owner/name, unarchived state and active Issues. No other customer's key or
    repository access may be used as a fallback.
+5. For hosts with inline images, verify the signed image endpoint serves only
+   the requested attachment from private S3. Never grant Contents for images.
+   Report actual image delivery separately from the permission grant. Use only
+   synthetic images for authorized upload tests.
 
 Live issue/comment writes require an authorized staging repository or test
 conversation. A successful webhook ping does not establish issue delivery.

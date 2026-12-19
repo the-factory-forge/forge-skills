@@ -179,6 +179,12 @@ candidate; a failed custom process does not authorize switching to the default.
 - Confirm the release commit and, when tagging is enabled or an existing tag is being published, the annotated tag and its exact target locally. GitHub-only notes must include that full SHA before publication.
 - Report any unrelated worktree changes and the actual completed phases. For local-only work, give the prepared notes path and state that nothing was pushed or published.
 
+For `forge-registry`, run the [Registry drift check](references/registry-drift.md)
+against the previous published release and the exact candidate commit.
+Include affected websites, pending items and coverage gaps in the private
+handoff. Recheck if the release commit changes. Keep customer details out
+of published artifacts. Release authority covers no customer writes.
+
 ## Push when requested
 
 After local verification, honor `--push`, an explicit publication request, or

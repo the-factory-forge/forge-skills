@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+## 0.2.4
+
+Registry releases identify affected websites. Fleet sync checks component adoption, partial updates and shared dependencies against GitHub.
+
+Support setup verifies Issues write and Metadata read only. Image delivery uses signed links to private S3 attachments.
+
 ## 0.2.3
 
 Forge workflows now reference the shared contracts in Forge home's `docs/`. New sites omit retired planning files even when built from an older template release. Website checks cover Support setup, and child release notes account for every sync since the preceding release.

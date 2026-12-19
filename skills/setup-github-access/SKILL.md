@@ -61,6 +61,11 @@ state after interrupted authentication to avoid duplicate resources.
 
 Follow [verification and handoff](references/handoff.md). Verify the App, numeric
 bot ID, selected-repository installation, permissions and restricted token scope.
+For permission changes, verify the entire installation selection first.
+Update only dedicated customer Support Apps. Keep shared and deployment Apps
+unchanged. Approve the requested permissions on each matching installation
+within the authorized scope and verify the effective grant before reporting success.
+
 The numeric App ID differs from its OAuth client ID. Prepare this customer's
 private key and webhook secret for only this customer's backend.
 
